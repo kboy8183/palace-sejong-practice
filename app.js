@@ -1,12 +1,18 @@
 const home=document.querySelector('#home'),game=document.querySelector('#game'),answer=document.querySelector('#answer'),feedback=document.querySelector('#feedback');
 let solved=false;
+let explanationTimer=null;
+const explanation=document.querySelector('#explanation');
+function cancelExplanation(){clearTimeout(explanationTimer);explanationTimer=null;answer.disabled=false;document.querySelector('.submit').disabled=false;}
+function closeOverlays(){document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(!zoomDialog.hidden)closeProblem();}
+function showExplanation(){cancelExplanation();closeOverlays();game.hidden=true;home.hidden=true;explanation.hidden=false;document.querySelector('#explanation-home').focus();}
+
 try{localStorage.removeItem('palace-practice-solved');}catch{}
 function markSolved(){document.querySelector('.practice').classList.toggle('solved',solved);document.querySelector('.practice').setAttribute('aria-label',solved?'연습문제 다시 풀기 (완료)':'연습문제 시작');}
 markSolved();
-function showHome(){document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());if(!zoomDialog.hidden)closeProblem();game.hidden=true;home.hidden=false;answer.value='';feedback.textContent='';feedback.className='';document.querySelector('.practice').focus();}
+function showHome(){cancelExplanation();closeOverlays();explanation.hidden=true;game.hidden=true;home.hidden=false;answer.value='';feedback.textContent='';feedback.className='';document.querySelector('.practice').focus();}
 document.querySelector('.practice').addEventListener('click',()=>{home.hidden=true;game.hidden=false;});
 document.querySelector('#go-home').addEventListener('click',showHome);
-document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();const value=answer.value.normalize('NFC').replace(/\s/g,'');const correct=value==='세종';if(correct){solved=true;markSolved();showHome();return;}feedback.className=correct?'success':'error';feedback.textContent=value?'암호가 맞지 않아요. 다시 생각해 보세요.':'암호를 입력해 주세요.';});
+document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();if(explanationTimer!==null)return;const value=answer.value.normalize('NFC').replace(/\s/g,'');const correct=value==='세종';if(correct){solved=true;markSolved();feedback.className='success';feedback.textContent='정답입니다! 2초 뒤 해설을 보여드려요.';answer.disabled=true;document.querySelector('.submit').disabled=true;explanationTimer=setTimeout(showExplanation,2000);return;}feedback.className=correct?'success':'error';feedback.textContent=value?'암호가 맞지 않아요. 다시 생각해 보세요.':'암호를 입력해 주세요.';});
 document.querySelector('#hint').addEventListener('click',()=>document.querySelector('#hint-dialog').showModal());
 const zoomDialog=document.querySelector('#zoom-dialog');
 let requestedFullscreen=false;
@@ -64,3 +70,5 @@ function fitVisibleViewport(){
 fitVisibleViewport();
 window.addEventListener('resize',fitVisibleViewport);
 window.visualViewport?.addEventListener('resize',fitVisibleViewport);
+
+document.querySelector('#explanation-home').addEventListener('click',showHome);
