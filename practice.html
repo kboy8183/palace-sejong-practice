@@ -42,7 +42,7 @@ html,body{height:100%;overflow:hidden}
 main{height:var(--view-height)}
 #home{height:100%;min-height:0;padding:8px}
 .scene{width:min(100%,1400px,calc((var(--view-height) - 16px) * 1.73922))}
-#game{height:100%;max-width:1400px;padding:10px 14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;overflow:hidden}
+#game{height:100%;max-width:1400px;padding:10px 14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;overflow:hidden}
 #game h1{margin:0;font-size:clamp(18px,2.5vw,26px);line-height:1.3}
 .question{height:100%;min-height:0;max-width:none;display:flex;align-items:center;justify-content:center}
 .question img{width:100%;height:100%;object-fit:contain;min-height:0}
@@ -83,7 +83,7 @@ main{height:var(--view-height)}
 </svg>
 <main>
 <section id="home" aria-label="사건일지 선택 첫 화면"><div class="scene"><img src="assets/home.png" alt="마인크래프트 조선 궁궐 방탈출. 사건일지 선택 화면"><button class="hotspot practice" aria-label="연습문제 시작">연습문제<img class="completion-stamp" src="assets/completion-stamp.png" alt=""></button></div></section>
-<section id="game" hidden aria-label="연습문제"><h1>마인크래프트 조선 궁궐 방탈출 · 연습문제</h1><button class="question" aria-label="문제 그림 전체화면으로 보기"><img src="assets/question.png" alt="암호가 의미하는 것은? 도형을 글자로 바꾸는 암호 문제"></button><p class="tip">문제 그림을 누르면 전체화면으로 볼 수 있어요.</p><form class="panel" novalidate><label for="answer">암호 입력</label><div class="entry"><input id="answer" placeholder="정답을 입력하세요" autocomplete="off" spellcheck="false"><button class="control submit" type="submit">확인</button></div><div class="actions"><button type="button" class="control" id="hint">힌트보기</button><button type="button" class="control" id="go-home">홈</button></div><p id="feedback" role="status" aria-live="polite"></p></form></section>
+<section id="game" hidden aria-label="연습문제"><h1>마인크래프트 조선 궁궐 방탈출 · 연습문제</h1><button class="question" aria-label="문제 그림 전체화면으로 보기"><img src="assets/question.png" alt="암호가 의미하는 것은? 도형을 글자로 바꾸는 암호 문제"></button><form class="panel" novalidate><label for="answer">암호 입력</label><div class="entry"><input id="answer" placeholder="정답을 입력하세요" autocomplete="off" spellcheck="false"><button class="control submit" type="submit">확인</button></div><div class="actions"><button type="button" class="control" id="hint">힌트보기</button><button type="button" class="control" id="go-home">홈</button></div><p id="feedback" role="status" aria-live="polite"></p></form></section>
 <section id="explanation" hidden aria-label="정답 해설"><img src="assets/explanation.png" alt="정답: 세종. 세종대왕은 조선의 제4대 왕으로, 백성들이 쉽게 글을 읽고 쓸 수 있도록 훈민정음을 창제했어요. 또한 과학과 문화 발전에도 힘썼답니다. 백성을 사랑한 마음과 뛰어난 업적으로 오늘날까지 존경받는 왕이에요."><button id="explanation-home" class="control" type="button">홈화면으로</button></section></main>
 <dialog id="hint-dialog" aria-labelledby="hint-title"><h2 id="hint-title">연습문제 힌트</h2><img src="assets/hint.png" alt="사람 인 모양의 기호는 뒤집힌 하트 모양에 대응합니다."><button class="control close" type="button">닫기</button></dialog>
 <div id="zoom-dialog" role="dialog" aria-modal="true" aria-label="문제 전체화면 보기" hidden><img src="assets/question.png" alt="암호가 의미하는 것은? 문제 원본"><button class="control close" type="button">전체화면 닫기</button></div>
