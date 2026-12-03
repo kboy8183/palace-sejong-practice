@@ -11,10 +11,12 @@ document.querySelector('#hint').addEventListener('click',()=>document.querySelec
 const zoomDialog=document.querySelector('#zoom-dialog');
 let requestedFullscreen=false;
 function closeProblem(){
-  zoomDialog.close();
+  zoomDialog.hidden=true;
+  zoomDialog.dispatchEvent(new Event('close'));
 }
 document.querySelector('.question').addEventListener('click',()=>{
-  zoomDialog.showModal();
+  zoomDialog.hidden=false;
+  zoomDialog.querySelector('.close').focus();
   document.body.classList.add('problem-expanded');
   // Request synchronously within the tap gesture; keep the viewport overlay on unsupported tablets.
   if(document.documentElement.requestFullscreen){
@@ -34,8 +36,8 @@ zoomDialog.addEventListener('close',()=>{
 document.addEventListener('fullscreenchange',()=>{
   if(document.fullscreenElement===document.documentElement){
     // A fullscreen request can resolve after the user has already closed the viewer.
-    if(!zoomDialog.open){try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch{}}
-  }else if(requestedFullscreen&&zoomDialog.open){
+    if(zoomDialog.hidden){try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch{}}
+  }else if(requestedFullscreen&&!zoomDialog.hidden){
     closeProblem();
   }
 });
@@ -47,4 +49,11 @@ document.querySelectorAll('dialog').forEach(dialog=>{
       if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
     }
   });
+});
+
+zoomDialog.querySelector('.close').addEventListener('click',closeProblem);
+document.addEventListener('keydown',event=>{
+  if(zoomDialog.hidden)return;
+  if(event.key==='Escape'){event.preventDefault();closeProblem();}
+  if(event.key==='Tab'){event.preventDefault();zoomDialog.querySelector('.close').focus();}
 });

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조선 궁궐 방탈출 · 연습문제</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151d20;color:#fff;font-family:system-ui,'Malgun Gothic',sans-serif}button,input{font:inherit}button{cursor:pointer} [hidden]{display:none!important}
+#home{min-height:100svh;display:grid;place-items:center;padding:12px}.scene{position:relative;width:min(100%,1400px)}.scene img{display:block;width:100%;height:auto;border-radius:18px}.hotspot{position:absolute;border:0;background:transparent;border-radius:8px;color:transparent}.hotspot:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 7px #ac7500}.practice{left:38.4%;top:58%;width:22.6%;height:9.6%}.back{left:40.1%;top:84%;width:19%;height:9.4%}
+#game{max-width:1100px;margin:auto;padding:24px 16px 40px}h1{font-size:clamp(20px,4vw,30px);text-align:center;color:#ffe29a;margin:0 0 20px}.question{display:block;width:100%;padding:0;border:0;background:none;border-radius:12px;overflow:hidden}.question img{display:block;width:100%;height:auto}.tip{text-align:center;color:#c7c9bd;font-size:14px}.panel{margin:20px auto 0;max-width:640px;padding:22px;background:#263034;border:1px solid #526063;border-radius:12px}label{display:block;color:#ffe29a;font-weight:700;margin-bottom:10px}.entry{display:flex;gap:10px}input{min-width:0;flex:1;padding:12px;background:#fffdf5;border:2px solid #a9935a;border-radius:6px;color:#172126;font-size:18px}button.control{min-height:48px;padding:10px 22px;border:2px solid #ae842a;background:#765321;color:#fff3ca;border-radius:6px;font-weight:700}.submit{background:#406b25!important}.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1}#feedback{min-height:26px;margin:14px 0 0}#feedback.success{color:#b5f19d}#feedback.error{color:#ffd3a2}
+dialog{max-width:min(94vw,1000px);max-height:94svh;padding:18px;background:#263034;color:#fff;border:2px solid #bc923d;border-radius:12px}dialog::backdrop{background:#000b}dialog img{display:block;max-width:100%;max-height:72svh;object-fit:contain;margin:auto}dialog h2{margin:0 0 14px;font-size:20px}dialog .control{display:block;margin:16px auto 0}@media(max-width:480px){.panel{padding:16px}.entry{gap:7px}button.control{padding:10px 16px}}
+.practice.solved {
+  background: rgb(255 255 255 / 24%);
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+}
+.panel{width:min(100%,400px);max-width:400px;aspect-ratio:16/9;padding:16px;display:flex;flex-direction:column;justify-content:center}.panel label{margin-bottom:8px}.panel input{width:0;padding:8px 10px;font-size:16px}.panel button.control{min-height:40px;padding:8px 14px;font-size:16px}.panel .actions{margin-top:10px}.panel #feedback{font-size:14px;margin-top:10px;min-height:20px}.question{max-width:880px;margin:auto}
+.practice img.completion-stamp {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(46%, 140px);
+  height: auto;
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  filter: url(#thicker-completion-ink);
+  pointer-events: none;
+}
+.practice.solved img.completion-stamp {
+  display: block;
+}
+/* The problem viewer uses the entire viewport, including on tablets without Fullscreen API support. */
+#zoom-dialog{z-index:99999;position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#101719;overflow:hidden}
+#zoom-dialog:not([hidden]){display:flex;align-items:center;justify-content:center}
+#zoom-dialog img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0;touch-action:pinch-zoom}
+#zoom-dialog .close{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));margin:0;min-height:48px;z-index:1;box-shadow:0 2px 12px #0008;background:#263034eF}
+#zoom-dialog:fullscreen{height:100%;width:100%}
+body.problem-expanded{overflow:hidden}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <filter id="thicker-completion-ink" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <!-- Extend the ink by about 3.5 source pixels per side for a typical 70px stroke. -->
+    <feOffset in="SourceGraphic" dx="-.0023" result="left"/>
+    <feOffset in="SourceGraphic" dx=".0023" result="right"/>
+    <feOffset in="SourceGraphic" dy="-.0034" result="up"/>
+    <feOffset in="SourceGraphic" dy=".0034" result="down"/>
+    <feMerge>
+      <feMergeNode in="left"/>
+      <feMergeNode in="right"/>
+      <feMergeNode in="up"/>
+      <feMergeNode in="down"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</svg>
+<main>
+<section id="home" aria-label="사건일지 선택 첫 화면"><div class="scene"><img src="assets/home.png" alt="마인크래프트 조선 궁궐 방탈출. 사건일지 선택 화면"><button class="hotspot practice" aria-label="연습문제 시작">연습문제<img class="completion-stamp" src="assets/completion-stamp.png" alt=""></button></div></section>
+<section id="game" hidden aria-label="연습문제"><h1>마인크래프트 조선 궁궐 방탈출 · 연습문제</h1><button class="question" aria-label="문제 그림 전체화면으로 보기"><img src="assets/question.png" alt="암호가 의미하는 것은? 도형을 글자로 바꾸는 암호 문제"></button><p class="tip">문제 그림을 누르면 전체화면으로 볼 수 있어요.</p><form class="panel" novalidate><label for="answer">암호 입력</label><div class="entry"><input id="answer" placeholder="정답을 입력하세요" autocomplete="off" spellcheck="false"><button class="control submit" type="submit">확인</button></div><div class="actions"><button type="button" class="control" id="hint">힌트보기</button><button type="button" class="control" id="go-home">홈</button></div><p id="feedback" role="status" aria-live="polite"></p></form></section>
+</main>
+<dialog id="hint-dialog" aria-labelledby="hint-title"><h2 id="hint-title">연습문제 힌트</h2><img src="assets/hint.png" alt="사람 인 모양의 기호는 뒤집힌 하트 모양에 대응합니다."><button class="control close" type="button">닫기</button></dialog>
+<div id="zoom-dialog" role="dialog" aria-modal="true" aria-label="문제 전체화면 보기" hidden><img src="assets/question.png" alt="암호가 의미하는 것은? 문제 원본"><button class="control close" type="button">전체화면 닫기</button></div>
+<script src="app.js?v=fullscreen-2"></script>
+</html>

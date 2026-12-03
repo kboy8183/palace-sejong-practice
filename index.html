@@ -29,8 +29,8 @@ dialog{max-width:min(94vw,1000px);max-height:94svh;padding:18px;background:#2630
   display: block;
 }
 /* The problem viewer uses the entire viewport, including on tablets without Fullscreen API support. */
-#zoom-dialog{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#101719;overflow:hidden}
-#zoom-dialog[open]{display:flex;align-items:center;justify-content:center}
+#zoom-dialog{z-index:99999;position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#101719;overflow:hidden}
+#zoom-dialog:not([hidden]){display:flex;align-items:center;justify-content:center}
 #zoom-dialog img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0;touch-action:pinch-zoom}
 #zoom-dialog .close{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));margin:0;min-height:48px;z-index:1;box-shadow:0 2px 12px #0008;background:#263034eF}
 #zoom-dialog:fullscreen{height:100%;width:100%}
@@ -57,6 +57,6 @@ body.problem-expanded{overflow:hidden}
 <section id="game" hidden aria-label="연습문제"><h1>마인크래프트 조선 궁궐 방탈출 · 연습문제</h1><button class="question" aria-label="문제 그림 전체화면으로 보기"><img src="assets/question.png" alt="암호가 의미하는 것은? 도형을 글자로 바꾸는 암호 문제"></button><p class="tip">문제 그림을 누르면 전체화면으로 볼 수 있어요.</p><form class="panel" novalidate><label for="answer">암호 입력</label><div class="entry"><input id="answer" placeholder="정답을 입력하세요" autocomplete="off" spellcheck="false"><button class="control submit" type="submit">확인</button></div><div class="actions"><button type="button" class="control" id="hint">힌트보기</button><button type="button" class="control" id="go-home">홈</button></div><p id="feedback" role="status" aria-live="polite"></p></form></section>
 </main>
 <dialog id="hint-dialog" aria-labelledby="hint-title"><h2 id="hint-title">연습문제 힌트</h2><img src="assets/hint.png" alt="사람 인 모양의 기호는 뒤집힌 하트 모양에 대응합니다."><button class="control close" type="button">닫기</button></dialog>
-<dialog id="zoom-dialog" aria-label="문제 전체화면 보기"><img src="assets/question.png" alt="암호가 의미하는 것은? 문제 원본"><button class="control close" type="button">닫기</button></dialog>
-<script src="app.js?v=fullscreen-1"></script>
+<div id="zoom-dialog" role="dialog" aria-modal="true" aria-label="문제 전체화면 보기" hidden><img src="assets/question.png" alt="암호가 의미하는 것은? 문제 원본"><button class="control close" type="button">전체화면 닫기</button></div>
+<script src="app.js?v=fullscreen-2"></script>
 </html>
