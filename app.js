@@ -12,7 +12,7 @@ markSolved();
 function showHome(){cancelExplanation();closeOverlays();explanation.hidden=true;game.hidden=true;home.hidden=false;answer.value='';feedback.textContent='';feedback.className='';document.querySelector('.practice').focus();}
 document.querySelector('.practice').addEventListener('click',()=>{home.hidden=true;game.hidden=false;});
 document.querySelector('#go-home').addEventListener('click',showHome);
-document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();if(explanationTimer!==null)return;const value=answer.value.normalize('NFC').replace(/\s/g,'');const correct=value==='세종';if(correct){solved=true;markSolved();feedback.className='success';feedback.textContent='정답입니다! 2초 뒤 해설을 보여드려요.';answer.disabled=true;document.querySelector('.submit').disabled=true;explanationTimer=setTimeout(showExplanation,2000);return;}feedback.className=correct?'success':'error';feedback.textContent=value?'암호가 맞지 않아요. 다시 생각해 보세요.':'암호를 입력해 주세요.';});
+document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();if(explanationTimer!==null)return;const value=answer.value.normalize('NFC').replace(/\s/g,'');const correct=value==='세종';if(correct){solved=true;markSolved();feedback.className='success';feedback.textContent='정답입니다!';answer.disabled=true;document.querySelector('.submit').disabled=true;explanationTimer=setTimeout(showExplanation,2000);return;}feedback.className=correct?'success':'error';feedback.textContent=value?'암호가 맞지 않아요. 다시 생각해 보세요.':'암호를 입력해 주세요.';});
 document.querySelector('#hint').addEventListener('click',()=>document.querySelector('#hint-dialog').showModal());
 const zoomDialog=document.querySelector('#zoom-dialog');
 let requestedFullscreen=false;
