@@ -8,5 +8,43 @@ document.querySelector('.practice').addEventListener('click',()=>{home.hidden=tr
 document.querySelector('#go-home').addEventListener('click',showHome);
 document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();const value=answer.value.normalize('NFC').replace(/\s/g,'');const correct=value==='세종';if(correct){solved=true;markSolved();}feedback.className=correct?'success':'error';feedback.textContent=correct?'정답입니다!':value?'암호가 맞지 않아요. 다시 생각해 보세요.':'암호를 입력해 주세요.';});
 document.querySelector('#hint').addEventListener('click',()=>document.querySelector('#hint-dialog').showModal());
-document.querySelector('.question').addEventListener('click',()=>document.querySelector('#zoom-dialog').showModal());
-document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});});
+const zoomDialog=document.querySelector('#zoom-dialog');
+let requestedFullscreen=false;
+function closeProblem(){
+  zoomDialog.close();
+}
+document.querySelector('.question').addEventListener('click',()=>{
+  zoomDialog.showModal();
+  document.body.classList.add('problem-expanded');
+  // Request synchronously within the tap gesture; keep the viewport overlay on unsupported tablets.
+  if(document.documentElement.requestFullscreen){
+    requestedFullscreen=true;
+    try{Promise.resolve(document.documentElement.requestFullscreen()).catch(()=>{requestedFullscreen=false;});}
+    catch{requestedFullscreen=false;}
+  }
+});
+zoomDialog.addEventListener('close',()=>{
+  document.body.classList.remove('problem-expanded');
+  requestedFullscreen=false;
+  if(document.fullscreenElement===document.documentElement){
+    try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch{}
+  }
+  document.querySelector('.question').focus();
+});
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement===document.documentElement){
+    // A fullscreen request can resolve after the user has already closed the viewer.
+    if(!zoomDialog.open){try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch{}}
+  }else if(requestedFullscreen&&zoomDialog.open){
+    closeProblem();
+  }
+});
+document.querySelectorAll('dialog').forEach(dialog=>{
+  dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog){
+      const rect=dialog.getBoundingClientRect();
+      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
+    }
+  });
+});
